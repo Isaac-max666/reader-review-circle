@@ -1,0 +1,13 @@
+[build]
+  command = "bun run build"
+  publish = "dist"
+  functions = "netlify/functions"
+
+[build.environment]
+  NETLIFY = "true"
+
+# TanStack Start's Netlify preset writes its own function config and
+# `_redirects` into the publish directory during build. No manual redirect
+# rules are needed here. The `netlify/functions` directory holds our own
+# API function (submit-book.ts) used for book-submission storage via
+# Netlify Database + Netlify Blobs.
